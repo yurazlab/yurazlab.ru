@@ -3,7 +3,7 @@ import { caseProjects } from "@/data/projects";
 
 // Дата последнего содержательного обновления страниц. Менять при правке текстов сайта:
 // поисковики и нейросети по ней решают, когда перечитать страницы.
-const lastModified = "2026-12-08";
+const lastModified = "2026-12-24";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = "https://yurazlab.ru";
