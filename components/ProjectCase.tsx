@@ -45,8 +45,11 @@ export default function ProjectCase({ project }: { project: Project }) {
           <div className="min-w-0 space-y-10">
             <CaseBlock title="Какая задача была у пользователей">{details.problem}</CaseBlock>
             <CaseBlock title="Что создано">{details.result}</CaseBlock>
-            {project.evidence && (
-              <EvidenceFigure evidence={project.evidence} />
+            {(project.evidence || project.demo) && (
+              <div className="space-y-5">
+                {project.evidence && <EvidenceFigure evidence={project.evidence} />}
+                {project.demo && <EvidenceFigure evidence={project.demo} />}
+              </div>
             )}
             <CaseBlock title="Мой вклад">{details.role}</CaseBlock>
             <CaseBlock title="Состояние и границы">{details.limit}</CaseBlock>
