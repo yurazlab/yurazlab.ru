@@ -8,9 +8,9 @@ release="$base/releases/$sha"
 export NEXT_TELEMETRY_DISABLED=1
 export npm_config_cache="$base/npm-cache"
 if [[ ! -d "$repo/.git" ]]; then
-  git clone --no-checkout https://github.com/yurazlab/yurazlab.git "$repo"
+  git clone --no-checkout https://github.com/yurazlab/yurazlab.ru.git "$repo"
 fi
-[[ "$(git -C "$repo" remote get-url origin)" == "https://github.com/yurazlab/yurazlab.git" ]]
+[[ "$(git -C "$repo" remote get-url origin)" == "https://github.com/yurazlab/yurazlab.ru.git" ]]
 git -C "$repo" fetch --depth=1 origin "$sha"
 git -C "$repo" checkout --detach --force "$sha"
 cd "$repo"

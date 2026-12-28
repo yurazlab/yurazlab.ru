@@ -3,7 +3,7 @@ set -euo pipefail
 base=/opt/yurazlab
 exec 9>"$base/state/deploy.lock"
 flock -n 9 || exit 0
-sha="$(runuser -u yurazlab -- git ls-remote https://github.com/yurazlab/yurazlab.git refs/heads/main | cut -f1)"
+sha="$(runuser -u yurazlab -- git ls-remote https://github.com/yurazlab/yurazlab.ru.git refs/heads/main | cut -f1)"
 [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
 current=""
 if [[ -L "$base/current" && -d "$base/current" ]]; then current="$(readlink -f "$base/current")"; fi
