@@ -57,7 +57,7 @@ export default function ProjectCase({ project }: { project: Project }) {
             <div className="mt-6 flex flex-col gap-3">
               {project.links.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className={outlineButtonClass}>{link.label}<ExternalLink size={15} aria-hidden="true" /></a>)}
               <Link href="/#contact-business" className={outlineButtonClass}>Обсудить похожий процесс</Link>
-              <Link href="/#contact-team" className={secondaryButtonClass}>Обсудить работу с командой</Link>
+              <Link href="/#contact-team" className={secondaryButtonClass}>Обсудить работу с командой</Link>
               <Link href="/projects" className={textLinkClass}>Вернуться к проектам</Link>
             </div>
           </aside>

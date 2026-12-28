@@ -17,7 +17,7 @@ const heading = "font-onest text-xl font-semibold text-white";
 export default function ProjectSyncPrivacyPage() {
   return (
     <article>
-      <Link href="/project-sync" className="inline-block rounded py-2 text-indigo-300 underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400">Об приложении</Link>
+      <Link href="/project-sync" className="inline-block rounded py-2 text-indigo-300 underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400">О приложении</Link>
       <h1 className="mt-4 font-onest text-3xl font-bold leading-tight text-white sm:text-4xl">Как используются данные</h1>
       <p className="mt-3 text-sm text-zinc-400">YurazLab Project Sync · Обновлено 10 ноября 2026 года</p>
       <div className="mt-8 space-y-7 text-base leading-7 text-zinc-300">
