@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
-import { getProject, type Project } from "@/data/projects";
+import { getProject, type Project, type ProjectEvidence } from "@/data/projects";
 import {
   bodyClass,
   headingClass,
   outlineButtonClass,
+  primaryButtonClass,
   ProjectStatus,
   secondaryButtonClass,
   textLinkClass,
@@ -26,6 +27,13 @@ export default function ProjectCase({ project }: { project: Project }) {
           <div className="mt-7"><ProjectStatus project={project} /></div>
           <h1 className={`${headingClass} mt-4 text-[#f4f3fa]`}>{project.title}</h1>
           <p className={`${bodyClass} mt-5 max-w-[760px] text-lg`}>{project.purpose}</p>
+          {project.id !== "ecosystem" && (
+            <div className="mt-6 flex flex-col gap-3 min-[481px]:flex-row min-[481px]:flex-wrap min-[1000px]:hidden">
+              {project.links.length > 0
+                ? project.links.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className={primaryButtonClass}>{link.label}<ExternalLink size={15} aria-hidden="true" /></a>)
+                : <Link href="/#contact-business" className={primaryButtonClass}>Обсудить похожий процесс</Link>}
+            </div>
+          )}
         </div>
       </section>
 
@@ -38,12 +46,7 @@ export default function ProjectCase({ project }: { project: Project }) {
             <CaseBlock title="Какая задача была у пользователей">{details.problem}</CaseBlock>
             <CaseBlock title="Что создано">{details.result}</CaseBlock>
             {project.evidence && (
-              <figure className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
-                <a href={project.evidence.file} target="_blank" rel="noopener noreferrer" aria-label={`Увеличить: ${project.evidence.alt}`}>
-                  <img src={project.evidence.file} alt={project.evidence.alt} className="h-auto w-full" />
-                </a>
-                {project.evidence.caption && <figcaption className="border-t border-white/10 px-4 py-3 text-sm leading-relaxed text-[#9292a5]">{project.evidence.caption}</figcaption>}
-              </figure>
+              <EvidenceFigure evidence={project.evidence} />
             )}
             <CaseBlock title="Мой вклад">{details.role}</CaseBlock>
             <CaseBlock title="Состояние и границы">{details.limit}</CaseBlock>
@@ -68,6 +71,18 @@ export default function ProjectCase({ project }: { project: Project }) {
   );
 }
 
+function EvidenceFigure({ evidence }: { evidence: ProjectEvidence }) {
+  const portrait = evidence.layout === "portrait";
+  return (
+    <figure className={`overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] ${portrait ? "mx-auto max-w-[440px]" : ""}`}>
+      <a className={`block ${portrait ? "p-3" : ""}`} href={evidence.file} target="_blank" rel="noopener noreferrer" aria-label={`Увеличить: ${evidence.alt}`}>
+        <img src={evidence.file} alt={evidence.alt} className={`h-auto w-full ${portrait ? "rounded-xl" : ""}`} />
+      </a>
+      {evidence.caption && <figcaption className="border-t border-white/10 px-4 py-3 text-sm leading-relaxed text-[#9292a5]">{evidence.caption}</figcaption>}
+    </figure>
+  );
+}
+
 function EcosystemCase({ project }: { project: Project }) {
   const details = project.details!;
   const related = (details.relatedCaseSlugs ?? [])
@@ -78,12 +93,7 @@ function EcosystemCase({ project }: { project: Project }) {
       <div className="min-w-0 space-y-10">
         {details.sections?.slice(0, 1).map((section) => <CaseBlock key={section.title} title={section.title}>{section.text}</CaseBlock>)}
         {project.evidence && (
-          <figure className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
-            <a href={project.evidence.file} target="_blank" rel="noopener noreferrer" aria-label={`Увеличить: ${project.evidence.alt}`}>
-              <img src={project.evidence.file} alt={project.evidence.alt} className="h-auto w-full" />
-            </a>
-            {project.evidence.caption && <figcaption className="border-t border-white/10 px-4 py-3 text-sm leading-relaxed text-[#9292a5]">{project.evidence.caption}</figcaption>}
-          </figure>
+          <EvidenceFigure evidence={project.evidence} />
         )}
         {details.sections?.slice(1).map((section) => <CaseBlock key={section.title} title={section.title}>{section.text}</CaseBlock>)}
       </div>

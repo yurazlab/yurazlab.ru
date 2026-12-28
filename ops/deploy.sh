@@ -51,3 +51,14 @@ if [[ -n "$current" ]]; then printf '%s\n' "$current" > "$base/state/previous-re
 printf '%s\n' "$sha" > "$base/state/deployed-sha"
 trap - EXIT
 echo "Published $sha"
+# Сообщить Bing и Яндексу об обновлении (IndexNow). Ошибка здесь не влияет на выкладку.
+notify_indexnow() {
+  local urls body ep
+  urls="$(curl -fsS --max-time 10 http://127.0.0.1:3011/sitemap.xml | grep -o '<loc>[^<]*</loc>' | sed -e 's#</\?loc>##g' | head -n 100)"
+  [[ -n "$urls" ]] || return 0
+  body="$(printf '%s\n' "$urls" | python3 -c 'import json,sys; print(json.dumps({"host":"yurazlab.ru","key":"9608742ecff763a12fd319fe783064d1","keyLocation":"https://yurazlab.ru/9608742ecff763a12fd319fe783064d1.txt","urlList":[u.strip() for u in sys.stdin if u.strip()]}))')"
+  for ep in https://api.indexnow.org/indexnow https://yandex.com/indexnow; do
+    echo "IndexNow $ep: $(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 -H 'Content-Type: application/json; charset=utf-8' -d "$body" "$ep" || echo error)"
+  done
+}
+notify_indexnow || true

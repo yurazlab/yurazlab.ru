@@ -8,9 +8,9 @@
 
 | Проект | Что делает | Статус |
 |---|---|---|
-| [Два транскрибатора Sellers Help](https://t.me/sellershelp_voice_bot) | Внутренний и клиентский Telegram-боты: аудио и видео → расшифровка с таймкодами и конспект | Работают |
-| [Бот отзывов и аналитики Sellers Help AI](https://t.me/sellershelp_reviews_bot) | Работа с отзывами Wildberries и Ozon: подтверждение перед публикацией или полный автопилот | В эксплуатации в кабинетах Sellers Help; доступен 7-дневный бесплатный период |
-| Генератор договоров для Sellers Help | Реквизиты по ИНН, диалог по условиям и формирование договора в DOCX | Работает во внутреннем процессе |
+| [Два транскрибатора SellersHelp](https://t.me/sellershelp_voice_bot) | Внутренний и клиентский Telegram-боты: аудио и видео → расшифровка с таймкодами и конспект | Работают |
+| [Бот отзывов и аналитики SellersHelp AI](https://t.me/sellershelp_reviews_bot) | Работа с отзывами Wildberries и Ozon: подтверждение перед публикацией или полный автопилот | В эксплуатации в кабинетах SellersHelp; доступен 7-дневный бесплатный период |
+| Генератор договоров для SellersHelp | Реквизиты по ИНН, диалог по условиям и формирование договора в DOCX | Работает во внутреннем процессе |
 
 ## Опыт
 
@@ -18,15 +18,15 @@
 - С 2019 года работаю с маркетплейсами
 - Системно применяю AI с мая 2025 года
 - Участвую в создании сайтов, ботов, автоматизаций и AI-продуктов: от требований и прототипа до проверки и доработок
-- Сооснователь Sellers Help
+- Сооснователь SellersHelp
 
 ## Контакты
 
 - [yurazlab.ru](https://yurazlab.ru)
 - [Telegram @yurazlab](https://t.me/yurazlab)
 - [yurazlab@gmail.com](mailto:yurazlab@gmail.com)
-- [Sellers Help AI](https://sellershelpai.ru)
-- [Sellers Help](https://sellershelp.ru)
+- [SellersHelp AI](https://sellershelpai.ru)
+- [SellersHelp](https://sellershelp.ru)
 
 ## Размещение
 

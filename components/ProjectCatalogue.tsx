@@ -4,12 +4,7 @@ import Link from "next/link";
 import { ExternalLink, Search } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { groups, projects } from "@/data/projects";
-import {
-  bodyClass,
-  outlineButtonClass,
-  secondaryButtonClass,
-  textLinkClass,
-} from "@/components/PortfolioUi";
+import { bodyClass, outlineButtonClass, ProjectStatus, secondaryButtonClass, textLinkClass } from "@/components/PortfolioUi";
 
 export default function ProjectCatalogue() {
   const [group, setGroup] = useState("all");
@@ -73,7 +68,7 @@ export default function ProjectCatalogue() {
         <div className="mt-6 grid gap-x-8 min-[761px]:grid-cols-2">
           {found.map((project) => (
             <article key={project.id} className="flex min-w-0 flex-col border-t border-[#2b2b32] py-[23px]">
-              <div className="flex flex-wrap gap-x-3 gap-y-1 text-[13px] leading-[1.55] text-[#92929a]"><span>{project.stage}</span><span>{project.access}</span></div>
+              <ProjectStatus project={project} />
               <h2 className="mt-[11px] font-onest text-[22px] font-medium leading-[1.16] tracking-[-.035em] text-[#f4f4f6]">
                 {project.title}
               </h2>
@@ -87,7 +82,7 @@ export default function ProjectCatalogue() {
                 ) : project.links.length > 0 ? (
                   project.links.map((link) => (
                     <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className={textLinkClass}>
-                      {link.label} <ExternalLink size={14} aria-hidden="true" />
+                      {link.label}<ExternalLink className="ml-1.5" size={14} aria-hidden="true" />
                     </a>
                   ))
                 ) : (
