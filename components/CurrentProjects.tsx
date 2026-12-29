@@ -5,7 +5,7 @@ import { bodyClass, containerClass, eyebrowClass, headingClass, ProjectStatus, s
 const mediaMeta: Record<string, { label: string; width: number; height: number }> = {
   transcription: { label: "Транскрибатор · @sellershelp_voice_bot", width: 520, height: 404 },
   reviews: { label: "Отзывы · @sellershelp_reviews_bot", width: 500, height: 404 },
-  contracts: { label: "Генератор договоров · пример", width: 600, height: 400 },
+  contracts: { label: "Генератор договоров · начало договора", width: 600, height: 400 },
 };
 
 export default function CurrentProjects() {

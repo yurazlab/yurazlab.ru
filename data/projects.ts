@@ -134,12 +134,12 @@ const evidence: Record<string, ProjectEvidence> = {
   ecosystem: { file: "/evidence/sellershelpai-public-hero.jpg", alt: "Реальный снимок публичной витрины SellersHelp AI", caption: "Публичная витрина SellersHelp AI." },
   transcription: { file: "/evidence/transcriber-telegram-detail.jpg", alt: "Реальное приветствие транскрибатора SellersHelp в Telegram", caption: "Реальный экран Telegram-бота: приветствие и поддерживаемые форматы.", layout: "portrait" },
   reviews: { file: "/evidence/reviews-telegram-menu.jpg", alt: "Реальное меню рабочего бота отзывов SellersHelp AI в Telegram", caption: "Реальное меню @sellershelp_reviews_bot: отзывы Wildberries и Ozon и аналитика.", layout: "portrait" },
-  contracts: { file: "/evidence/contract-text-demo.webp", alt: "Пример: начало договора из настоящего шаблона генератора, вымышленные реквизиты, подсвечены подставленные поля", caption: "Пример: начало договора из настоящего шаблона, реквизиты вымышленные. Подсвечено то, что подставляет генератор." },
+  contracts: { file: "/evidence/contract-text-demo.webp", alt: "Начало договора из шаблона генератора, подсвечены подставленные поля", caption: "Начало договора из настоящего шаблона. Подсвечено то, что подставляет генератор." },
 };
 
 const demos: Record<string, ProjectEvidence> = {
-  transcription: { file: "/evidence/transcriber-result-demo.webp", alt: "Пример результата транскрибатора на вымышленной планёрке: файлы расшифровки и конспект", caption: "Пример результата на вымышленной планёрке: расшифровка приходит файлами, конспект — текстом, который можно скопировать.", layout: "portrait" },
-  reviews: { file: "/evidence/reviews-reply-demo.webp", alt: "Пример карточки отзыва с предложенным ответом на вымышленном отзыве Wildberries", caption: "Пример на вымышленном отзыве: бот предлагает ответ, в ручном режиме он уходит покупателю только после кнопки «Отправить ответ».", layout: "portrait" },
+  transcription: { file: "/evidence/transcriber-result-demo.webp", alt: "Результат транскрибатора: файлы расшифровки и конспект планёрки", caption: "Результат: расшифровка приходит файлами, конспект — текстом, который можно скопировать.", layout: "portrait" },
+  reviews: { file: "/evidence/reviews-reply-demo.webp", alt: "Карточка отзыва Wildberries с предложенным ответом", caption: "Карточка отзыва: бот предлагает ответ, в ручном режиме он уходит покупателю только после кнопки «Отправить ответ».", layout: "portrait" },
 };
 
 export const projects: Project[] = rows.map(([id, title, group, purpose, stage, access, note]) => ({
