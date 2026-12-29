@@ -60,6 +60,9 @@ export const metadata: Metadata = {
     description,
     creator: "@yurazlab",
   },
+  verification: {
+    google: "K2wb3uO-W3DLthTGQQ0QB_pgf15lYwIY5cqatPP6S38",
+  },
 };
 
 export default function RootLayout({

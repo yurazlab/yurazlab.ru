@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { featuredProjects } from "@/data/projects";
-import { bodyClass, containerClass, eyebrowClass, headingClass, ProjectStatus, sectionClass, textLinkClass } from "@/components/PortfolioUi";
+import { featuredProjects, projects } from "@/data/projects";
+import { bodyClass, containerClass, eyebrowClass, headingClass, ProjectStatus, secondaryButtonClass, sectionClass, textLinkClass } from "@/components/PortfolioUi";
 
 const mediaMeta: Record<string, { label: string; width: number; height: number }> = {
   transcription: { label: "Транскрибатор · @sellershelp_voice_bot", width: 520, height: 404 },
   reviews: { label: "Отзывы · @sellershelp_reviews_bot", width: 500, height: 404 },
-  contracts: { label: "Генератор договоров · макет на вымышленных данных", width: 600, height: 443 },
+  contracts: { label: "Генератор договоров · пример", width: 600, height: 400 },
 };
 
 export default function CurrentProjects() {
@@ -20,5 +20,6 @@ export default function CurrentProjects() {
         <div className={`min-w-0 self-start row-start-3 min-[761px]:row-start-2 ${reversed ? "min-[761px]:col-start-2" : "min-[761px]:col-start-1"}`}><p className={`${bodyClass} max-w-[600px] text-[15px] min-[761px]:text-base`}>{project.purpose}</p><Link className={`${textLinkClass} mt-[19px]`} href={`/cases/${project.caseSlug}`}>Разобрать кейс →</Link></div>
       </article>;
     })}</div>
+    <div className="mt-8 flex flex-col items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 min-[761px]:flex-row min-[761px]:items-center min-[761px]:justify-between min-[761px]:p-6"><p className={`${bodyClass} max-w-[640px]`}>Здесь три подробно разобранных кейса. В каталоге — все {projects.length} проектов: боты, калькуляторы, сайты и внутренние инструменты.</p><Link className={`${secondaryButtonClass} w-full shrink-0 min-[761px]:w-auto`} href="/projects">Все {projects.length} проектов →</Link></div>
   </div></section>;
 }
